@@ -103,10 +103,14 @@ export default function Home() {
 
       <AnimatedSection className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8" delay={0.15}>
         <h2 className="mb-6 text-3xl font-semibold tracking-tight">Screenshots</h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="flex w-full flex-col items-center gap-6">
           {["/screenshots/screen-1.svg", "/screenshots/screen-2.svg", "/screenshots/screen-3.svg"].map((src) => (
-            <div key={src} className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-              <Image src={src} alt="Product screenshot" width={1200} height={750} className="h-auto w-full" loading="lazy" />
+            <div
+              key={src}
+              className="w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+              style={{ maxWidth: 980 }}
+            >
+              <Image src={src} alt="Product screenshot" width={1200} height={1600} className="h-[720px] w-full object-cover" loading="lazy" />
             </div>
           ))}
         </div>
@@ -135,8 +139,9 @@ export default function Home() {
             Install MailPilot for your workflow. App Store and Play Store rollout is available via waitlist.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button><Download className="mr-2 size-4" /> App Store</Button>
-            <Button variant="outline"><Download className="mr-2 size-4" /> Play Store</Button>
+            <Link href="/contact">
+              <Button>Join the waitlist</Button>
+            </Link>
           </div>
         </div>
       </AnimatedSection>

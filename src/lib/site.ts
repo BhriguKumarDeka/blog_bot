@@ -22,8 +22,9 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   ogImage: "/screenshots/screen-1.svg",
   links: {
-    twitter: "https://twitter.com",
-    linkedin: "https://linkedin.com",
+    twitter: "",
+    linkedin: "https://www.linkedin.com/company/saynedesign/",
+    youtube: "https://www.youtube.com/@organizeemail",
     github: "https://github.com",
   },
 };
