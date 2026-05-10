@@ -32,15 +32,17 @@ export function SiteFooter() {
             Social
           </h4>
           <div className="mt-3 flex flex-col gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-            <a href={siteConfig.links.twitter} target="_blank" rel="noreferrer" className="hover:underline">
-              X / Twitter
-            </a>
             <a href={siteConfig.links.linkedin} target="_blank" rel="noreferrer" className="hover:underline">
               LinkedIn
             </a>
-            <a href={siteConfig.links.github} target="_blank" rel="noreferrer" className="hover:underline">
-              GitHub
+            <a href={siteConfig.links.youtube} target="_blank" rel="noreferrer" className="hover:underline">
+              YouTube
             </a>
+            {siteConfig.links.twitter && (
+              <a href={siteConfig.links.twitter} target="_blank" rel="noreferrer" className="hover:underline">
+                X / Twitter
+              </a>
+            )}
           </div>
         </div>
       </div>

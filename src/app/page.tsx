@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Download, MailCheck, Sparkles, TimerReset, Workflow } from "lucide-react";
+import { Check, MailCheck, Sparkles, TimerReset, Workflow } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { BlogCard } from "@/components/blog/blog-card";
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,7 @@ export default function Home() {
             moves without constant inbox checking.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="#download">
+            <Link href="/contact">
               <Button size="lg">Start Free</Button>
             </Link>
             <Link href="/blog">
@@ -60,8 +60,8 @@ export default function Home() {
             <Image
               src="/screenshots/screen-1.svg"
               alt="MailPilot dashboard preview"
-              width={1200}
-              height={750}
+              width={600}
+              height={800}
               priority
               className="h-auto w-full rounded-2xl"
             />
@@ -103,14 +103,13 @@ export default function Home() {
 
       <AnimatedSection className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8" delay={0.15}>
         <h2 className="mb-6 text-3xl font-semibold tracking-tight">Screenshots</h2>
-        <div className="flex w-full flex-col items-center gap-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {["/screenshots/screen-1.svg", "/screenshots/screen-2.svg", "/screenshots/screen-3.svg"].map((src) => (
             <div
               key={src}
-              className="w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
-              style={{ maxWidth: 980 }}
+              className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-transform hover:-translate-y-1 dark:border-zinc-800 dark:bg-zinc-900"
             >
-              <Image src={src} alt="Product screenshot" width={1200} height={1600} className="h-[720px] w-full object-cover" loading="lazy" />
+              <Image src={src} alt="Product screenshot" width={600} height={800} className="h-auto w-full object-contain" loading="lazy" />
             </div>
           ))}
         </div>
@@ -132,19 +131,7 @@ export default function Home() {
         </ol>
       </AnimatedSection>
 
-      <AnimatedSection id="download" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8" delay={0.2}>
-        <div className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-10">
-          <h2 className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">Download and get started</h2>
-          <p className="mt-3 max-w-2xl text-zinc-800 dark:text-zinc-200">
-            Install MailPilot for your workflow. App Store and Play Store rollout is available via waitlist.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/contact">
-              <Button>Join the waitlist</Button>
-            </Link>
-          </div>
-        </div>
-      </AnimatedSection>
+
 
       <AnimatedSection className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8" delay={0.25}>
         <h2 className="mb-6 text-3xl font-semibold tracking-tight">What people are saying</h2>

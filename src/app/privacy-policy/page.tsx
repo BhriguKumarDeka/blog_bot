@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy policy and data handling practices for MailPilot.",
+  description: "Privacy policy and data handling practices for OrganizeEmail.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -12,8 +12,9 @@ export default function PrivacyPolicyPage() {
       <p className="text-sm text-zinc-500">Effective Date: January 10, 2026 — Last Updated: Aug 25, 2025</p>
 
       <p>
-        OrganizeEmail ("we", "our", "us") is committed to protecting your privacy. This Privacy
-        Policy explains what we collect, how we use it, and your rights when using our services.
+        OrganizeEmail (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is committed to protecting your privacy. This Privacy
+        Policy explains how we collect, use, and safeguard your information when you use our services. By using
+        OrganizeEmail, you agree to the practices described in this policy.
       </p>
 
       <h2 className="text-2xl font-semibold">1. Information We Collect</h2>
@@ -40,6 +41,10 @@ export default function PrivacyPolicyPage() {
         <li>Isolated production environments and hardened pipelines</li>
         <li>Yearly penetration tests and continuous vulnerability scanning</li>
       </ul>
+      <p>
+        If a security incident affects personal data, we will notify affected users without undue delay and
+        regulators within 72 hours where required.
+      </p>
 
       <h2 className="text-2xl font-semibold">4. Data Sharing</h2>
       <p>We do not sell or share data except:</p>
@@ -57,7 +62,7 @@ export default function PrivacyPolicyPage() {
       </ul>
 
       <h2 className="text-2xl font-semibold">6. Third-Party Sub-processors</h2>
-      <p>We are not using any third party processors as of now. If used, we will notify users.</p>
+      <p>We are not using any third party processors as of now. If used, will be notified.</p>
 
       <h2 className="text-2xl font-semibold">7. AI Data Handling</h2>
       <ul className="list-disc pl-5">
@@ -76,18 +81,21 @@ export default function PrivacyPolicyPage() {
         OrganizeEmail uses Google OAuth 2.0 for secure authentication and requests the following Gmail API scope:
       </p>
       <pre className="rounded bg-zinc-100 p-3 text-sm dark:bg-zinc-800">https://www.googleapis.com/auth/gmail.readonly</pre>
-      <p>
-        This scope allows read-only access to email metadata and message content. The application cannot send, delete, modify, or move emails.
-      </p>
+      <ul className="list-disc pl-5">
+        <li>This scope allows read-only access to email metadata and message content.</li>
+        <li>The application cannot send, delete, modify, or move emails.</li>
+        <li>No changes are made to the user&apos;s Gmail account.</li>
+      </ul>
+      <p>Users may revoke OrganizeEmail&apos;s access at any time from their Google Account security settings.</p>
 
       <h2 className="text-2xl font-semibold">10. Cookies &amp; Tracking</h2>
       <p>We use essential cookies and consent-based analytics only. No advertising or cross-site tracking cookies are used.</p>
 
-      <h2 className="text-2xl font-semibold">11. Children’s Privacy</h2>
+      <h2 className="text-2xl font-semibold">11. Children&apos;s Privacy</h2>
       <p>OrganizeEmail is not intended for children under 13 and does not knowingly collect data from children.</p>
 
       <h2 className="text-2xl font-semibold">12. Changes to This Policy</h2>
-      <p>We may update this policy from time to time. Continued use of the service indicates acceptance of updated policy.</p>
+      <p>We may update this policy from time to time. Continued use of the service indicates acceptance of the updated policy.</p>
 
       <h2 className="text-2xl font-semibold">13. International Transfers</h2>
       <p>Data is processed in India, with strong technical and organizational safeguards.</p>

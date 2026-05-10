@@ -25,7 +25,6 @@ export const siteConfig = {
     twitter: "",
     linkedin: "https://www.linkedin.com/company/saynedesign/",
     youtube: "https://www.youtube.com/@organizeemail",
-    github: "https://github.com",
   },
 };
 
