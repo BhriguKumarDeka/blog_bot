@@ -1,179 +1,155 @@
-import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  Bot,
-  Layers3,
-  ShieldCheck,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+import { Check, MailCheck, ShieldCheck, Sparkles, Target, Users, Globe, ExternalLink } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn about Organize Email's mission, product vision, and the team building AI-powered email management tools.",
-};
-
-const overviewCards = [
-  {
-    icon: Bot,
-    title: "AI-powered organization",
-    description:
-      "Intelligently clean and manage emails across Gmail, Outlook, and other providers with neural triage.",
-  },
-  {
-    icon: Workflow,
-    title: "Smart automation",
-    description:
-      "Automatically categorize promotions, newsletters, and unread emails with adaptive rules.",
-  },
-  {
-    icon: Layers3,
-    title: "Multi-provider",
-    description:
-      "Works seamlessly with all major email platforms for a unified, clean inbox experience.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Privacy-first",
-    description:
-      "Your data security is our priority. We use official OAuth protocols and never store your credentials.",
-  },
-];
-
-const teamMembers = [
+const team = [
   {
     name: "Vivek Kumar",
-    role: "Core Developer",
-    description: "Builds core product surfaces with an eye for speed and implementation.",
-    initials: "VK",
+    role: "Developer",
+    description: "Specializing in frontend architecture and high-performance React components.",
+    socials: { github: "#", linkedin: "#", twitter: "#" }
   },
   {
     name: "Aman Singh",
     role: "Full Stack Engineer",
-    description: "Owns end-to-end product delivery and automated workflows.",
-    initials: "AS",
+    description: "Expert in scalable backend systems and seamless end-to-end user experiences.",
+    socials: { github: "#", linkedin: "#", twitter: "#" }
   },
   {
     name: "MH Niveda",
-    role: "QA & Reliability",
-    description: "Ensures the experience stays consistent and responsive as we scale.",
-    initials: "MN",
+    role: "QA Engineer",
+    description: "Dedicated to ensuring the highest standards of software quality and reliability.",
+    socials: { github: "#", linkedin: "#" }
   },
   {
     name: "Vinayak Iyer",
-    role: "Product Advisor",
-    description: "Strategic perspective that keeps the roadmap grounded and useful.",
-    initials: "VI",
-  },
+    role: "Advisor",
+    description: "Strategist with a focus on product growth and long-term technical vision.",
+    socials: { linkedin: "#", twitter: "#" }
+  }
 ];
 
-export default function AboutPage() {
+export default function About() {
   return (
     <main className="overflow-hidden">
       {/* Hero Section */}
-      <section className="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="relative z-10 text-center">
-          <AnimatedSection delay={0.05} className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-bold text-blue-800 dark:bg-blue-950/50 dark:text-blue-400">
-            <Sparkles className="size-4" /> About the vision
+      <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center">
+          <AnimatedSection delay={0.05} className="mb-8">
+             <div className="flex items-center gap-2 rounded-xl bg-accent-light px-4 py-2 text-sm font-bold text-accent">
+                <Sparkles className="size-4" />
+                Our Story
+             </div>
           </AnimatedSection>
+          
           <AnimatedSection delay={0.1}>
-            <h1 className="mt-8 text-5xl font-black tracking-tight text-slate-950 sm:text-7xl dark:text-slate-50">
-              Simplifying email with <br />
-              <span className="text-blue-600">AI automation.</span>
+            <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-7xl">
+              We&apos;re building the <br />
+              future of <span className="text-accent">focused work.</span>
             </h1>
           </AnimatedSection>
-          <AnimatedSection delay={0.15} className="mx-auto mt-8 max-w-3xl">
-            <p className="text-xl leading-relaxed text-slate-900/60 dark:text-slate-400">
-              Organize Email is built for people who want less noise and more focus. We&apos;re redesigning the way you interact with your inbox from the ground up.
+
+          <AnimatedSection delay={0.15} className="mt-10 max-w-2xl">
+            <p className="text-xl font-medium text-muted">
+              Organize Email was born from the frustration of constant digital noise. We believe your inbox should be a tool for execution, not a source of anxiety.
             </p>
           </AnimatedSection>
         </div>
-
-        <AnimatedSection delay={0.2} className="mt-20 grid gap-8 sm:grid-cols-3">
-          {[
-            { label: "Mission", value: "Reduce inbox noise", text: "Help teams focus on the work that matters without context switching." },
-            { label: "Vision", value: "AI-native flow", text: "Automation that extends beyond management into productivity systems." },
-            { label: "Trust", value: "Premium Privacy", text: "Secure-by-design architecture that puts you in control of your data." }
-          ].map((item) => (
-            <div key={item.label} className="rounded-[2.5rem] border border-slate-100 bg-white p-8 dark:border-slate-900/20 dark:bg-slate-950/20">
-              <p className="text-xs font-black uppercase tracking-widest text-blue-600">{item.label}</p>
-              <h3 className="mt-4 text-xl font-black text-slate-950 dark:text-slate-50">{item.value}</h3>
-              <p className="mt-4 text-sm text-slate-900/60 dark:text-slate-400">{item.text}</p>
-            </div>
-          ))}
-        </AnimatedSection>
       </section>
 
-      {/* Overview Cards */}
-      <section className="bg-slate-50/50 py-24 dark:bg-slate-950/20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-16">
-            <h2 className="text-3xl font-black text-slate-950 dark:text-slate-50 sm:text-5xl">Building for calm.</h2>
-            <p className="mt-6 max-w-2xl text-lg text-slate-900/60 dark:text-slate-400">
-              The product is designed as a premium productivity layer for people who want fewer decisions and cleaner inboxes.
-            </p>
-          </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {overviewCards.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="group rounded-[2rem] bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:bg-slate-900/10">
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white group-hover:scale-110 transition-transform">
-                    <Icon className="size-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-950 dark:text-slate-50">{item.title}</h3>
-                  <p className="mt-3 text-sm text-slate-900/60 dark:text-slate-400">{item.description}</p>
+      {/* Meet the Team Section - Professional Grid */}
+      <section className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
+        <AnimatedSection className="mb-20 text-center">
+           <h2 className="text-4xl font-extrabold text-foreground sm:text-6xl">Meet the Team</h2>
+           <p className="mt-6 text-xl font-medium text-muted max-w-2xl mx-auto">
+              The engineers and visionaries dedicated to making your inbox a place of focus.
+           </p>
+        </AnimatedSection>
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((member, i) => (
+            <AnimatedSection key={member.name} className="flex flex-col items-center text-center group" delay={0.1 * i}>
+              {/* Circular Avatar Placeholder */}
+              <div className="relative mb-8 h-44 w-44">
+                <div className="absolute inset-0 rounded-full bg-accent-light flex items-center justify-center border-4 border-white shadow-xl transition-all group-hover:scale-105 group-hover:border-accent/10">
+                   <Users className="size-16 text-accent/20" />
+                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-accent/10 to-transparent" />
                 </div>
-              );
-            })}
-          </div>
+                <div className="absolute -bottom-2 -right-2 h-10 w-10 rounded-full bg-white shadow-md flex items-center justify-center">
+                   <div className="h-4 w-4 rounded-full bg-accent animate-pulse" />
+                </div>
+              </div>
+              
+              <div className="space-y-4 px-4">
+                <h3 className="text-2xl font-extrabold text-foreground">{member.name}</h3>
+                <p className="text-sm font-black uppercase tracking-widest text-accent">{member.role}</p>
+                <p className="text-sm font-medium text-muted leading-relaxed">
+                   {member.description}
+                </p>
+                
+                {/* Social Icons Placeholders - Using Generic Icons to avoid export errors */}
+                <div className="flex justify-center gap-4 pt-4">
+                   {member.socials.github && (
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-light text-accent transition-colors hover:bg-accent hover:text-white cursor-pointer">
+                         <Globe className="size-4" />
+                      </div>
+                   )}
+                   {member.socials.linkedin && (
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-light text-accent transition-colors hover:bg-accent hover:text-white cursor-pointer">
+                         <ExternalLink className="size-4" />
+                      </div>
+                   )}
+                   {member.socials.twitter && (
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-light text-accent transition-colors hover:bg-accent hover:text-white cursor-pointer">
+                         <ExternalLink className="size-4" />
+                      </div>
+                   )}
+                </div>
+              </div>
+            </AnimatedSection>
+          ))}
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-24">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-16 text-center">
-            <h2 className="text-3xl font-black text-slate-950 dark:text-slate-50 sm:text-5xl">Meet the team</h2>
-            <p className="mt-4 text-blue-600">Focused builders obsessed with product quality.</p>
-          </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {teamMembers.map((member) => (
-              <div key={member.name} className="text-center">
-                <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-slate-950 text-2xl font-black text-white">
-                  {member.initials}
+      {/* Values Section */}
+      <section className="bg-accent-light/30 py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="mb-16 text-3xl font-extrabold text-foreground sm:text-5xl">Our Values</h2>
+          <div className="grid gap-8 md:grid-cols-3">
+            {[
+              { icon: ShieldCheck, title: "Privacy First", text: "Your data stays yours. We never store your emails." },
+              { icon: Sparkles, title: "Simple is Better", text: "We cut complexity to leave room for focus." },
+              { icon: Users, title: "Human Centric", text: "Built for people, not just for machines." }
+            ].map((value, i) => (
+              <div key={i} className="rounded-3xl border border-accent-light bg-white p-10 text-center transition-all hover:shadow-xl hover:shadow-accent/5">
+                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-light text-accent">
+                  <value.icon className="size-8" />
                 </div>
-                <h3 className="text-xl font-black text-slate-950 dark:text-slate-50">{member.name}</h3>
-                <p className="mt-1 text-sm font-bold text-blue-600">{member.role}</p>
-                <p className="mt-4 text-sm text-slate-900/60 dark:text-slate-400">{member.description}</p>
+                <h3 className="text-xl font-bold mb-4">{value.title}</h3>
+                <p className="text-sm font-medium text-muted leading-relaxed">{value.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="rounded-[3rem] bg-blue-600 p-12 text-center text-white lg:p-20">
-          <h2 className="text-4xl font-black sm:text-6xl">Ready to fix your inbox?</h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-blue-100">
-            Join thousands of professionals who have reclaimed their attention from the noise.
-          </p>
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
-            <Link href="/contact">
-              <Button size="lg" className="h-14 rounded-full bg-white px-8 text-lg font-bold text-blue-600 hover:bg-blue-50">
-                Get Started Free
-              </Button>
-            </Link>
-            <Link href="/blog">
-              <Button size="lg" variant="outline" className="h-14 rounded-full border-white text-white hover:bg-white/10">
-                Read the blog
-              </Button>
-            </Link>
-          </div>
+      {/* CTA Section */}
+      <section className="py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+           <div className="rounded-[4rem] bg-foreground p-12 text-center text-white lg:p-20 shadow-2xl">
+              <h2 className="text-4xl font-extrabold sm:text-6xl">Ready to join us?</h2>
+              <p className="mx-auto mt-8 max-w-xl text-xl font-medium text-white/60">
+                Experience the calm of a perfectly organized inbox.
+              </p>
+              <div className="mt-12">
+                 <Link href="/contact">
+                   <Button size="lg" className="h-16 rounded-full bg-accent px-10 text-xl font-bold text-white hover:bg-accent/90">
+                      Start Your Journey
+                   </Button>
+                 </Link>
+              </div>
+           </div>
         </div>
       </section>
     </main>

@@ -1,43 +1,15 @@
-import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlogCard } from "@/components/blog/blog-card";
-import { ShareButtons } from "@/components/blog/share-buttons";
-import { TableOfContents } from "@/components/blog/table-of-contents";
-import { getAllPostsMeta, getPostBySlug, getRelatedPosts } from "@/lib/blog";
+import { getPostBySlug } from "@/lib/blog";
+import { ArrowLeft, Clock, User, Calendar } from "lucide-react";
+import { AnimatedSection } from "@/components/animated-section";
 
-type BlogPostPageProps = {
+type PostPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  const posts = getAllPostsMeta();
-  return posts.map((post) => ({ slug: post.slug }));
-}
-
-export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = await getPostBySlug(slug);
-
-  if (!post) {
-    return {
-      title: "Post not found",
-    };
-  }
-
-  return {
-    title: post.title,
-    description: post.description,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-      publishedTime: post.date,
-      images: [{ url: post.thumbnail }],
-    },
-  };
-}
-
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
+export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
@@ -45,44 +17,71 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const related = getRelatedPosts(slug, 3);
-
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <article>
-          <p className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{post.category}</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{post.title}</h1>
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-300">{post.description}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
-            <span>{post.author}</span>
-            <span>{new Date(post.date).toLocaleDateString()}</span>
-            <span>{post.readingTime} min read</span>
-          </div>
+    <main className="mx-auto max-w-4xl px-4 py-24 sm:px-6 lg:px-8">
+      <AnimatedSection className="mb-12">
+        <Link
+          href="/blog"
+          className="group inline-flex items-center gap-2 text-sm font-bold text-muted transition-colors hover:text-accent"
+        >
+          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+          Back to blog
+        </Link>
+      </AnimatedSection>
 
-          <div className="mt-8">
-            <ShareButtons title={post.title} />
-          </div>
-
-          <div
-            className="blog-content mt-10 space-y-4 text-zinc-700 dark:text-zinc-200"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-
-          <section className="mt-14">
-            <h2 className="mb-6 text-2xl font-semibold">Related Posts</h2>
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {related.map((relatedPost) => (
-                <BlogCard key={relatedPost.slug} post={relatedPost} />
-              ))}
-            </div>
-          </section>
-        </article>
-
-        <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <TableOfContents items={post.toc} />
+      <AnimatedSection className="space-y-8" delay={0.1}>
+        <div className="flex flex-wrap gap-2">
+          {post.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full bg-accent-light px-3 py-1 text-[10px] font-black uppercase tracking-widest text-accent"
+            >
+              {tag}
+            </span>
+          ))}
         </div>
-      </div>
+        <h1 className="text-4xl font-extrabold leading-tight text-foreground sm:text-6xl">
+          {post.title}
+        </h1>
+        <div className="flex flex-wrap items-center gap-6 border-y border-accent-light py-6 text-sm font-bold text-muted">
+          <div className="flex items-center gap-2">
+             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-white">
+                <User className="size-4" />
+             </div>
+             {post.author}
+          </div>
+          <div className="flex items-center gap-2">
+            <Calendar className="size-4 text-accent" />
+            {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          </div>
+          <div className="flex items-center gap-2">
+            <Clock className="size-4 text-accent" />
+            5 min read
+          </div>
+        </div>
+      </AnimatedSection>
+
+      <AnimatedSection className="relative mt-12 aspect-[21/9] overflow-hidden rounded-[3rem] border-[12px] border-white shadow-2xl" delay={0.2}>
+        <Image src={post.thumbnail} alt={post.title} fill className="object-cover" priority />
+      </AnimatedSection>
+
+      <AnimatedSection className="prose prose-emerald prose-lg mt-16 max-w-none dark:prose-invert blog-content" delay={0.3}>
+        <div dangerouslySetInnerHTML={{ __html: post.content }} />
+      </AnimatedSection>
+
+      <AnimatedSection className="mt-20 rounded-[3rem] bg-accent-light/50 p-12 text-center" delay={0.4}>
+        <h3 className="text-2xl font-extrabold text-foreground">Want more insights?</h3>
+        <p className="mt-4 text-lg font-medium text-muted">
+          Join our newsletter to get the latest tips on productivity and inbox mastery.
+        </p>
+        <div className="mt-8 flex justify-center">
+           <Link href="/contact">
+              <button className="h-14 rounded-full bg-accent px-10 text-lg font-bold text-white hover:bg-accent/90">
+                Join the list
+              </button>
+           </Link>
+        </div>
+      </AnimatedSection>
     </main>
   );
 }
