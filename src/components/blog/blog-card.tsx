@@ -8,41 +8,42 @@ type BlogCardProps = {
 
 export function BlogCard({ post }: BlogCardProps) {
   return (
-    <article className="group overflow-hidden rounded-[2.5rem] border border-accent-light bg-white transition-all hover:shadow-xl hover:shadow-accent/5">
-      <div className="relative aspect-[16/10] overflow-hidden">
+    <article className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border border-accent-light bg-white shadow-xl shadow-accent/5 transition-all hover:shadow-2xl hover:-translate-y-1">
+      <Link href={`/blog/${post.slug}`} className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={post.thumbnail}
           alt={post.title}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent" />
-      </div>
-      <div className="space-y-4 p-8">
-        <div className="flex flex-wrap gap-2">
-          {post.tags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full bg-accent-light px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <h3 className="text-xl font-extrabold leading-tight tracking-tight text-foreground">
-          <Link href={`/blog/${post.slug}`} className="hover:text-accent transition-colors">
-            {post.title}
-          </Link>
-        </h3>
-        <p className="line-clamp-2 text-sm font-medium text-muted">{post.description}</p>
-        <div className="flex items-center justify-between border-t border-accent-light pt-4 text-xs font-bold text-accent">
-          <span className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded-full bg-accent-light flex items-center justify-center text-[10px]">
-              {post.author.charAt(0)}
-            </div>
-            {post.author}
+        <div className="absolute left-6 top-6">
+          <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-accent backdrop-blur-sm">
+            {post.category}
           </span>
-          <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+        </div>
+      </Link>
+      <div className="flex flex-1 flex-col p-8">
+        <div className="mb-4 flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-muted">
+          <span>{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+          <span className="h-1 w-1 rounded-full bg-accent/30" />
+          <span>{post.author}</span>
+        </div>
+        <Link href={`/blog/${post.slug}`}>
+          <h3 className="mb-4 text-xl font-extrabold leading-tight text-foreground transition-colors group-hover:text-accent">
+            {post.title}
+          </h3>
+        </Link>
+        <p className="mb-6 line-clamp-2 text-sm font-medium leading-relaxed text-muted">
+          {post.description}
+        </p>
+        <div className="mt-auto pt-4">
+          <Link
+            href={`/blog/${post.slug}`}
+            className="text-xs font-black uppercase tracking-widest text-accent transition-colors hover:text-foreground"
+          >
+            Read article →
+          </Link>
         </div>
       </div>
     </article>
