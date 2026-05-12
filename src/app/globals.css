@@ -11,6 +11,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
   --font-sans: var(--font-manrope);
   --font-display: var(--font-space-grotesk);
 }

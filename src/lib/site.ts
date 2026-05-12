@@ -16,20 +16,21 @@ function resolveSiteUrl() {
 }
 
 export const siteConfig = {
-  name: "MailPilot",
+  name: "Organize Email",
   description:
-    "MailPilot helps teams and founders organize email, reclaim focus, and move work forward with less inbox friction.",
+    "Everything you need to stay on top of your inbox. Unsubscribe from 1000+ emails in seconds and organize with drag & pin.",
   url: resolveSiteUrl(),
   ogImage: "/screenshots/screen-1.svg",
   links: {
     twitter: "",
-    linkedin: "https://www.linkedin.com/company/saynedesign/",
+    linkedin: "https://www.linkedin.com/company/organize-email/",
     youtube: "https://www.youtube.com/@organizeemail",
   },
 };
 
 export const navigation = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];

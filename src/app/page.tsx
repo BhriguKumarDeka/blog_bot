@@ -9,7 +9,7 @@ import { getFeaturedPosts } from "@/lib/blog";
 const faqs = [
   {
     q: "Can we deploy this for a team?",
-    a: "Yes. MailPilot supports personal and team workflows with a scalable architecture.",
+    a: "Yes. Organize Email supports personal and team workflows with a scalable architecture.",
   },
   {
     q: "Will AI-generated blogs be supported?",
@@ -35,7 +35,7 @@ export default function Home() {
             Turn inbox overload into focused execution.
           </h1>
           <p className="max-w-lg text-lg text-zinc-800 dark:text-zinc-200">
-            MailPilot organizes email, prioritizes what matters, and gives you clean workflows so work
+            Organize Email organizes email, prioritizes what matters, and gives you clean workflows so work
             moves without constant inbox checking.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -59,7 +59,7 @@ export default function Home() {
           <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
             <Image
               src="/screenshots/screen-1.svg"
-              alt="MailPilot dashboard preview"
+              alt="Organize Email dashboard preview"
               width={600}
               height={800}
               priority
@@ -120,7 +120,7 @@ export default function Home() {
         <ol className="grid gap-4 md:grid-cols-3">
           {[
             "Connect your inbox and define team rules.",
-            "MailPilot triages and prioritizes every thread.",
+            "Organize Email triages and prioritizes every thread.",
             "Move tasks to action boards and track progress.",
           ].map((step, index) => (
             <li key={step} className="rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
@@ -130,8 +130,6 @@ export default function Home() {
           ))}
         </ol>
       </AnimatedSection>
-
-
 
       <AnimatedSection className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8" delay={0.25}>
         <h2 className="mb-6 text-3xl font-semibold tracking-tight">What people are saying</h2>
