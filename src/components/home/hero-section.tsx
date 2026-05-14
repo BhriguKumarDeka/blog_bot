@@ -19,11 +19,11 @@ export function HeroSection() {
           moves without constant inbox checking.
         </p>
         <div className="flex flex-wrap gap-4">
-          <Link href="/contact">
+          <a href="https://play.google.com/store/apps/details?id=com.codeSmithLabs.organizeemail" target="_blank" rel="noreferrer">
             <Button size="lg" className="h-14 rounded-full bg-accent px-8 text-lg font-bold hover:bg-accent/90">
-              Start Free
+              Download App
             </Button>
-          </Link>
+          </a>
           <Link href="/blog">
             <Button size="lg" variant="outline" className="h-14 rounded-full border-accent text-accent hover:bg-accent/5">
               Explore Blog

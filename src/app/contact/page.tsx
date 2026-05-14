@@ -25,7 +25,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-sm font-black uppercase tracking-widest text-accent">Email Us</h3>
-                  <p className="text-lg font-bold text-foreground">hello@organizeemail.com</p>
+                  <p className="text-lg font-bold text-foreground">admin@sayne.design</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">

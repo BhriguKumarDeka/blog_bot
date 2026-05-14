@@ -23,7 +23,7 @@ export const siteConfig = {
   ogImage: "/screenshots/screen-1.svg",
   links: {
     twitter: "",
-    linkedin: "https://www.linkedin.com/company/organize-email/",
+    linkedin: "https://www.linkedin.com/company/saynedesign/",
     youtube: "https://www.youtube.com/@organizeemail",
   },
 };

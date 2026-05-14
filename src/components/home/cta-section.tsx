@@ -25,11 +25,11 @@ export function CTASection() {
                </p>
                
                <div className="mt-12 flex flex-wrap justify-center gap-4">
-                  <Link href="/contact">
+                  <a href="https://play.google.com/store/apps/details?id=com.codeSmithLabs.organizeemail" target="_blank" rel="noreferrer">
                      <Button size="lg" className="h-16 rounded-2xl bg-white px-10 text-xl font-bold text-foreground shadow-sm hover:bg-slate-50 transition-colors border border-slate-100">
-                        Start Free Trial
+                        Download App
                      </Button>
-                  </Link>
+                  </a>
                </div>
                
                <div className="mt-16 flex items-center justify-center gap-12">

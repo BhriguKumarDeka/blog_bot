@@ -26,11 +26,11 @@ export function SiteHeader() {
           ))}
           <div className="h-4 w-px bg-accent-light" />
           <ThemeToggle />
-          <Link href="/contact">
+          <a href="https://play.google.com/store/apps/details?id=com.codeSmithLabs.organizeemail" target="_blank" rel="noreferrer">
             <button className="rounded-full bg-accent px-5 py-2 text-sm font-bold text-white hover:bg-accent/90">
-              Get Started
+              Download App
             </button>
-          </Link>
+          </a>
         </nav>
 
         <div className="flex items-center gap-4 md:hidden">
